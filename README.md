@@ -82,12 +82,30 @@ Or create a `.env` file:
 GROQ_API_KEY=your-api-key-here
 ```
 
+## Project Structure
+
+```
+06-genetic-prompt-optimizer/
+├── main.py                       # Entry point
+├── genetic_optimizer/
+│   ├── __init__.py              # Package exports
+│   ├── models.py                # PromptGene, PromptChromosome, EvaluationResult
+│   ├── operators.py             # GeneticOperators (mutation, crossover, selection)
+│   ├── evaluator.py             # FitnessEvaluator with LLM integration
+│   ├── optimizer.py             # GeneticPromptOptimizer main class
+│   └── data/
+│       ├── __init__.py
+│       └── seed_prompts.py      # Sample seed prompts
+├── requirements.txt
+└── README.md
+```
+
 ## Usage
 
 ### Quick Start
 
 ```bash
-python genetic_optimizer.py
+python main.py
 ```
 
 ### Custom Optimization
